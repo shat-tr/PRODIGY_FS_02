@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Employee List{% endblock %}
+{% block content %}
+<h2>Employee Records</h2>
+<a href="{{ url_for('employee_add') }}">Add Employee</a>
+<table>
+<tr>
+    <th>ID</th><th>Name</th><th>Position</th><th>Salary</th><th>Actions</th>
+</tr>
+{% for emp in employees %}
+<tr>
+    <td>{{ emp[0] }}</td>
+    <td>{{ emp[1] }}</td>
+    <td>{{ emp[2] }}</td>
+    <td>{{ emp[3] }}</td>
+    <td>
+        <a href="{{ url_for('employee_edit', id=emp[0]) }}">Edit</a>
+        <form method="post" action="{{ url_for('employee_delete', id=emp[0]) }}" style="display:inline;">
+            <button type="submit" onclick="return confirm('Delete this employee?');">Delete</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+{% endblock %}
